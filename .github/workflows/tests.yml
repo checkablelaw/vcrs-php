@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.5', '8.4', '8.3']
+        php: ['8.5', '8.4']
     steps:
       - uses: actions/checkout@v7
       - name: Clone the standard beside this repository

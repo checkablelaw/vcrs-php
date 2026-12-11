@@ -9,7 +9,7 @@
         "docs": "https://vcrs.org"
     },
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "ext-mbstring": "*",
         "opis/json-schema": "^2.4",
         "steddle/seal": "^0.1",

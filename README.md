@@ -21,7 +21,7 @@ A validator implements one version of the standard and checks an export that nam
 composer require checkablelaw/vcrs-php:{version} checkablelaw/vcrs:{version}
 ```
 
-Every version so far is a pre-release, and Composer installs the standard's pre-release only when it is named as well. The validator needs PHP 8.3 or later, with mbstring. It still requires [steddle/seal](https://packagist.org/packages/steddle/seal), Steddle's PHP library for Seal, from Packagist.
+Every version so far is a pre-release, and Composer installs the standard's pre-release only when it is named as well. The validator needs PHP 8.4 or later, with mbstring. It still requires [steddle/seal](https://packagist.org/packages/steddle/seal), Steddle's PHP library for Seal, from Packagist.
 
 ## Use
 
