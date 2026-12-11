@@ -1,0 +1,41 @@
+{
+    "name": "checkablelaw/vcrs-php",
+    "description": "The reference validator of the Verified Claimant Register Standard: grades, coverage, the snapshot root, the manifest, inclusion proofs and the conformance statement.",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/checkablelaw/vcrs-php",
+    "support": {
+        "issues": "https://github.com/checkablelaw/vcrs-php/issues",
+        "source": "https://github.com/checkablelaw/vcrs-php",
+        "docs": "https://vcrs.org"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-mbstring": "*",
+        "opis/json-schema": "^2.4",
+        "steddle/seal": "^0.1",
+        "checkablelaw/vcrs": "self.version"
+    },
+    "require-dev": {
+        "illuminate/collections": "^13.0",
+        "pestphp/pest": "^5.3"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../checkablelaw/vcrs"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Steddle\\Vcrs\\": "src/"
+        }
+    },
+    "bin": [
+        "bin/vcrs"
+    ],
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}
