@@ -8,8 +8,8 @@ This file starts after v0.2.0-beta.1. Earlier versions were published as `steddl
 - The validator continues `steddle/vcrs-php` in a new repository at Checkable Law, as the Composer package `checkablelaw/vcrs-php`, under a new licence. Versions up to v0.2.0-beta.1 stay at `steddle/vcrs-php`, under MIT. Its PHP namespace is still `Steddle\Vcrs`; it becomes `CheckableLaw\Vcrs` in a later version, together with the site that uses it.
 - The validator implements VCRS 0.2.0-beta.2.
 - The validator needs PHP 8.4 or later. PHP 8.3 is no longer supported.
-- Its display name is VCRS for PHP. The repository, the Composer package `checkablelaw/vcrs-php`, the namespace and every command stay as they are. The README opens with its banner, and `art/NOTICE.md` says who holds the names in it.
-- The README follows the form every Checkable Law tool's README shares: What it checks, Install, Use, Check it, Versions, Changelog, Contributing, Part of Checkable Law, Licence.
+- Its display name is VCRS for PHP. The repository, the Composer package `checkablelaw/vcrs-php`, the namespace and every command stay as they are. The README's header is `art/header.webp`, and `art/NOTICE.md` says who holds the names in it.
+- The README follows the form every Checkable Law README shares. It installs the development version, runs the example register and links to the guides at checkablelaw.org/docs.
 - It requires the standard as `checkablelaw/vcrs`, its new package name, in place of `steddle/vcrs`.
 - The code is under the Apache License 2.0, with a NOTICE: 'Copyright 2026 The Checkable Law contributors'. Versions published before this one stay under the MIT licence they were published with.
 

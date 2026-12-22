@@ -1,69 +1,78 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="art/readme-banner-dark.png">
-  <img src="art/readme-banner-light.png" alt="VCRS for PHP: validate a claimant register against VCRS." width="1600">
-</picture>
+<img src="art/header.webp" width="840" alt="VCRS for PHP">
 
 # VCRS for PHP
 
 The reference PHP validator of the [Verified Claimant Register Standard](https://vcrs.org).
 
-VCRS for PHP (`checkablelaw/vcrs-php`) implements VCRS 0.2.0-beta.2 and is a pre-release, under the Apache License 2.0.
-
-## What it checks
-
-It grades every record of a facts export by the rules of the core's section 4, measures coverage at each grade, computes the snapshot root, each record's inclusion proof and the manifest, reports the findings of section 11.6, and drafts the conformance statement. It reads the annexes and the schemas from [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs), the standard at the same version, and takes its fingerprints and canonical JSON from [steddle/seal](https://github.com/steddle/seal), Steddle's PHP library for [Seal](https://github.com/checkablelaw/seal).
+It grades the records of a claimant register, measures coverage and computes the snapshot root and the manifest, from the command line or from your own code. It is a pre-release and implements the VCRS 0.2.0-beta.2 draft.
 
 ## Install
 
-A validator implements one version of the standard and checks an export that names it. Install it at the version the export names, with the standard beside it:
+You need PHP 8.4 or later with mbstring. Name the standard as well, because Composer installs a development version of a dependency only when you ask for it:
 
-```bash
-composer require checkablelaw/vcrs-php:{version} checkablelaw/vcrs:{version}
+```sh
+composer require checkablelaw/vcrs-php:dev-main checkablelaw/vcrs:dev-main
 ```
 
-Every version so far is a pre-release, and Composer installs the standard's pre-release only when it is named as well. The validator needs PHP 8.4 or later, with mbstring. It still requires [steddle/seal](https://packagist.org/packages/steddle/seal), Steddle's PHP library for Seal, from Packagist.
+Neither package has a tagged release under this name, so this installs the current development version. Commit your `composer.lock`, so every install uses the same commit.
+
+The validator takes its fingerprints and canonical JSON from [steddle/seal](https://packagist.org/packages/steddle/seal), which Composer installs with it.
 
 ## Use
 
-```bash
-vendor/bin/vcrs check register.json --records=records.csv
+Check the fictional register that comes with the standard:
+
+```sh
+vendor/bin/vcrs check vendor/checkablelaw/vcrs/templates/register.json --records=vendor/checkablelaw/vcrs/templates/records.csv
 ```
 
-`vendor/bin/vcrs` without a command lists the commands and the exit codes. The standard's `templates/` hold an example to run it on: `register.json` with `records.csv`, the same register as one file in `export.json`, and `expected.json`, which states every outcome `--expect` checks.
+The report ends with:
 
-## Check it
+```text
+Export conditions met for: Verified
+The auditor's check, regeneration before each hearing and the representative's control are for the statement to attest.
+```
 
-Two checkers check a register against VCRS, and either one is enough: this validator, and `check register` in [Checkable CLI](https://github.com/checkablelaw/checkable-cli). Neither needs the other, and neither needs Steddle. They were written apart, and they print the same lines on the example register in the standard's `templates/`. If they disagree, open an issue: a disagreement is a bug in one of them or a gap in the text.
+The first line covers what a program can read from the export. It doesn't show that the register meets a level.
 
-The tests run against the standard's folder, so clone this repository as `vcrs-php` beside a folder `checkablelaw` that holds the standard's repository as `vcrs`. In `vcrs-php`, `composer install` takes the standard from `../checkablelaw/vcrs` and steddle/seal from Packagist, and `vendor/bin/pest` runs the suite. It needs Python 3 for the second implementation in `tests/independent/`.
+[VCRS for PHP](https://checkablelaw.org/docs/vcrs-for-php) covers the exit codes and checking from your own code. The PHP namespace is `Steddle\Vcrs`.
+
+[Checkable CLI](https://github.com/checkablelaw/cli) checks the same export and was written apart. [Its comparison](https://github.com/checkablelaw/cli/blob/main/docs/comparison.md) lists the known differences. If you find another, open an issue, unless a check passes where it should fail: [report that privately](#security).
+
+## Test
+
+The suite needs PHP 8.4 or later, Composer, Python 3 and `rsync`. It reads the standard from a folder beside this one:
+
+```sh
+git clone https://github.com/checkablelaw/vcrs checkablelaw/vcrs
+git clone https://github.com/checkablelaw/vcrs-php
+cd vcrs-php
+composer install
+vendor/bin/pest
+```
 
 ## Versions
 
-Each version of VCRS for PHP implements the version of VCRS with the same number. It continues [`steddle/vcrs-php`](https://github.com/steddle/vcrs-php) under a new name and licence: versions up to v0.2.0-beta.1 stay there, under the MIT licence they were published with.
-
-## Changelog
-
-See [the changelog](CHANGELOG.md).
+[The changelog](CHANGELOG.md) lists what changed. Versions up to v0.2.0-beta.1 are [`steddle/vcrs-php`](https://github.com/steddle/vcrs-php), under the MIT licence they were published with.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) says how to comment and propose a change, [SECURITY.md](SECURITY.md) how to report a vulnerability, [CONTRIBUTORS.md](CONTRIBUTORS.md) who has worked on it, and [Checkable Law's governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md) who decides and how versions change. Comments on the standard go to [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs/issues) as issues.
+[The contributing guide](CONTRIBUTING.md) says how to propose a change. Comments on the standard go to [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs/issues). [CONTRIBUTORS.md](CONTRIBUTORS.md) names who has worked on it.
 
-## Part of Checkable Law
+## Security
 
-[Checkable Law](https://checkablelaw.org) publishes open standards and tools for legal claims that anyone can check: each standard publishes its text and its test vectors, so anyone can run the check again.
-
-Standards:
-
-- [VCRS](https://vcrs.org): how a claimant register shows who stands behind a collective action. Source: [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs).
-- [VLRS](https://vlrs.org): checkable citations of law, and references resolved against a date. Source: [checkablelaw/vlrs](https://github.com/checkablelaw/vlrs).
-- [Seal](https://github.com/checkablelaw/seal): the fingerprint, canonical JSON and statement that VCRS and VLRS rest on.
-
-Tools:
-
-- [Checkable CLI](https://github.com/checkablelaw/checkable-cli): `check`, one binary that checks law against VLRS, registers against VCRS and seals against Seal.
-- [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) (this repository): the PHP validator for VCRS.
+If a check passes where it should fail, report it privately, as [the security policy](SECURITY.md) says. Never put a real export in a report or an issue.
 
 ## Licence
 
-The validator is under the Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), the standard under CC BY 4.0.
+The validator is under the Apache License 2.0. See [the licence](LICENSE) and [the notice](NOTICE). The standard is under CC BY 4.0. [A separate notice](art/NOTICE.md) covers the names in `art`.
+
+## Part of Checkable Law
+
+VCRS for PHP checks a register against VCRS. Checkable CLI does the same without PHP, and SEAL defines the fingerprints both use:
+
+<a href="https://github.com/checkablelaw/vcrs"><picture><source media="(prefers-color-scheme: dark)" srcset="art/wordmark-vcrs-dark.png"><img src="art/wordmark-vcrs-light.png" height="50" alt="VCRS"></picture></a>
+<a href="https://github.com/checkablelaw/cli"><picture><source media="(prefers-color-scheme: dark)" srcset="art/wordmark-cli-dark.png"><img src="art/wordmark-cli-light.png" height="50" alt="Checkable CLI"></picture></a>
+<a href="https://github.com/checkablelaw/seal"><picture><source media="(prefers-color-scheme: dark)" srcset="art/wordmark-seal-dark.png"><img src="art/wordmark-seal-light.png" height="50" alt="SEAL"></picture></a>
+
+[Read the guides](https://checkablelaw.org/docs) or see [all standards and tools](https://github.com/checkablelaw).
