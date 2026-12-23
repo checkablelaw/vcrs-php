@@ -43,8 +43,8 @@ it('names the standard by its checkablelaw.org address and no longer by vcrs.org
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(standardFile(''), FilesystemIterator::SKIP_DOTS)) as $file) {
         $path = substr($file->getPathname(), strlen(standardFile('')));
 
-        // Released folders never change and the changelog records the old address; the README is the release lead's.
-        if (preg_match('#^(releases/|\.git/|CHANGELOG\.md$|README\.md$)#', $path)) {
+        // Released folders never change, and core 13 and the changelog say what becomes of the old address.
+        if (preg_match('#^(releases/|\.git/|CHANGELOG\.md$|core\.md$)#', $path)) {
             continue;
         }
 

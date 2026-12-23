@@ -2,7 +2,7 @@
 
 # VCRS for PHP
 
-The reference PHP validator of the [Verified Claimant Register Standard](https://vcrs.org).
+The reference PHP validator of the [Verified Claimant Register Standard](https://checkablelaw.org/standards/vcrs).
 
 It grades the records of a claimant register, measures coverage and computes the snapshot root and the manifest, from the command line or from your own code. It is a pre-release and implements the VCRS 0.2.0-beta.2 draft.
 
@@ -35,7 +35,7 @@ The auditor's check, regeneration before each hearing and the representative's c
 
 The first line covers what a program can read from the export. It doesn't show that the register meets a level.
 
-[VCRS for PHP](https://checkablelaw.org/docs/vcrs-for-php) covers the exit codes and checking from your own code. The PHP namespace is `Steddle\Vcrs`.
+[VCRS for PHP](https://checkablelaw.org/docs/vcrs-php) covers the exit codes and checking from your own code. The PHP namespace is `Steddle\Vcrs`.
 
 [Checkable CLI](https://github.com/checkablelaw/cli) checks the same export and was written apart. [Its comparison](https://github.com/checkablelaw/cli/blob/main/docs/comparison.md) lists the known differences. If you find another, open an issue, unless a check passes where it should fail: [report that privately](#security).
 
