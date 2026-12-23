@@ -6,7 +6,7 @@
     "support": {
         "issues": "https://github.com/checkablelaw/vcrs-php/issues",
         "source": "https://github.com/checkablelaw/vcrs-php",
-        "docs": "https://vcrs.org"
+        "docs": "https://checkablelaw.org/docs"
     },
     "require": {
         "php": "^8.4",
