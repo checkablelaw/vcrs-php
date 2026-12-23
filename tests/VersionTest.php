@@ -19,6 +19,19 @@ it('names the version the validator implements wherever the standard names a ver
 
     expect(array_keys($named))->toContain('core.md', 'README.md', 'annexes/_template.md', 'annexes/nl.md', 'annexes/pt.md', 'templates/conformance-statement.md', 'schema/export.schema.json', 'schema/record.schema.json', 'schema/conformance.schema.json');
 
+    // While the folder holds a draft, the README may cite the latest release instead.
+    $releases = array_map('basename', glob(standardFile('releases/*'), GLOB_ONLYDIR));
+    usort($releases, 'version_compare');
+
+    expect($named['README.md'])->toHaveCount(1)
+        ->and(reset($named['README.md']))->toBeIn([Vcrs::VERSION, end($releases)], "README.md cites neither the folder's version nor the latest release.");
+    unset($named['README.md']);
+
+    // A released folder never changes, so its README has to cite that release.
+    if (in_array(Vcrs::VERSION, $releases, true)) {
+        expect(file_get_contents(standardFile('releases/'.Vcrs::VERSION.'/README.md')))->toContain("'VCRS ".Vcrs::VERSION.', core', 'vcrs.org/v/'.Vcrs::VERSION.'>');
+    }
+
     foreach ($named as $path => $versions) {
         expect(array_values($versions))->toBe([Vcrs::VERSION], "{$path} names another version than the validator's.");
     }
