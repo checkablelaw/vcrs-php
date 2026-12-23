@@ -16,6 +16,9 @@
         "checkablelaw/vcrs": "self.version",
         "checkablelaw/vcrs-schemas": "^2.0"
     },
+    "non-feature-branches": [
+        "draft-.*"
+    ],
     "require-dev": {
         "illuminate/collections": "^13.0",
         "pestphp/pest": "^5.3"

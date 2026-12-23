@@ -3,16 +3,16 @@
 use Steddle\Vcrs\Vcrs;
 
 /**
- * Path repositories for both packages at the validator's version and for opis and Seal as this package's vendor holds
- * them, so Composer installs offline what a tag publishes. The validator comes from `$repository`, a copy of the files
+ * Path repositories for both packages, by default at the validator's version, and for opis and Seal as this package's
+ * vendor holds them, so Composer installs offline what a tag publishes. The validator comes from `$repository`, a copy of the files
  * git holds: a path repository copies the folder whole, and this one's own vendor would load in place of the project's.
  *
  * @return list<array<string, mixed>>
  */
-function packageRepositories(string $repository): array
+function packageRepositories(string $repository, string $validator = Vcrs::VERSION, string $standard = Vcrs::VERSION): array
 {
     $vendor = dirname(__DIR__).'/vendor';
-    $folders = ['checkablelaw/vcrs' => [standardFile(''), Vcrs::VERSION], 'checkablelaw/vcrs-php' => [$repository, Vcrs::VERSION]];
+    $folders = ['checkablelaw/vcrs' => [standardFile(''), $standard], 'checkablelaw/vcrs-php' => [$repository, $validator]];
 
     foreach (json_decode(file_get_contents("{$vendor}/composer/installed.json"), true)['packages'] as $package) {
         if (str_starts_with($package['name'], 'opis/') || $package['name'] === 'steddle/seal') {
@@ -60,6 +60,29 @@ it('installs beside the standard it reads and checks the example, from a project
         exec('rm -rf '.escapeshellarg($directory).' '.escapeshellarg($repository));
     }
 })->with(['project', 'clone']);
+
+it('installs from the draft branch of both packages, and Composer refuses dev-main and a mix', function (string $validator, string $standard, bool $installs) {
+    $directory = sys_get_temp_dir().'/vcrs-pair-'.bin2hex(random_bytes(4));
+
+    try {
+        mkdir($directory);
+        file_put_contents("{$directory}/composer.json", json_encode([
+            'require' => ['checkablelaw/vcrs-php' => $validator, 'checkablelaw/vcrs' => $standard],
+            'repositories' => packageRepositories(dirname(__DIR__), $validator, $standard),
+        ], JSON_UNESCAPED_SLASHES));
+
+        exec('cd '.escapeshellarg($directory).' && composer update --dry-run --no-interaction --no-progress 2>&1', $output, $status);
+
+        expect($status)->toBe($installs ? 0 : 2, implode("\n", $output));
+    } finally {
+        exec('rm -rf '.escapeshellarg($directory));
+    }
+})->with([
+    'the draft branch' => ['dev-draft-'.Vcrs::VERSION, 'dev-draft-'.Vcrs::VERSION, true],
+    'dev-main' => ['dev-main', 'dev-main', false],
+    'a draft validator on main\'s standard' => ['dev-draft-'.Vcrs::VERSION, 'dev-main', false],
+    'main\'s validator on a draft standard' => ['dev-main', 'dev-draft-'.Vcrs::VERSION, false],
+]);
 
 it('requires the standard at its own version, which a tag gives both repositories', function () {
     $package = json_decode(file_get_contents(dirname(__DIR__).'/composer.json'), true);
