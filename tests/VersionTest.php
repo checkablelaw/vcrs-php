@@ -56,6 +56,16 @@ it('names the standard by its checkablelaw.org address and no longer by vcrs.org
     expect($old)->toBe([]);
 });
 
+it('links core 13 to the draft until the version is released, and to its own address from then on', function () {
+    $core = file_get_contents(standardFile('core.md'));
+    $draft = 'https://checkablelaw.org/standards/vcrs/draft/core';
+    $own = 'https://checkablelaw.org/standards/vcrs/v/'.Vcrs::VERSION;
+
+    [$linked, $absent] = is_dir(standardFile('releases/'.Vcrs::VERSION)) ? [$own, $draft] : [$draft, $own];
+
+    expect($core)->toContain("<{$linked}>", "{$linked}#4.6")->not->toContain($absent);
+});
+
 it('gives every schema the address the validator resolves it at', function (string $schema) {
     expect(json_decode(file_get_contents(standardFile("schema/{$schema}.schema.json")), true)['$id'])
         ->toBe('https://checkablelaw.org/standards/vcrs/schema/'.Vcrs::VERSION."/{$schema}.schema.json");

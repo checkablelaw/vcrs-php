@@ -14,7 +14,7 @@ permissions:
 
 env:
   # The standard this validator's version implements. composer.json installs it from ../checkablelaw/vcrs.
-  VCRS_REF: 533ebf2ed591355afbdc2ff86e8166b43aabf2a0
+  VCRS_REF: f6affe800c879acd7deddb6b3dc46cd00ba11650
   COMPOSER_ROOT_VERSION: dev-main
 
 jobs:
