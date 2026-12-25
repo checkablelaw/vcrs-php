@@ -6,15 +6,19 @@
     "support": {
         "issues": "https://github.com/checkablelaw/vcrs-php/issues",
         "source": "https://github.com/checkablelaw/vcrs-php",
-        "docs": "https://checkablelaw.org/docs"
+        "docs": "https://checkablelaw.org/docs/vcrs-php"
     },
     "require": {
         "php": "^8.4",
         "ext-mbstring": "*",
         "opis/json-schema": "^2.4",
         "steddle/seal": "^0.1",
-        "checkablelaw/vcrs": "self.version"
+        "checkablelaw/vcrs": "self.version",
+        "checkablelaw/vcrs-schemas": "^2.0"
     },
+    "non-feature-branches": [
+        "draft-.*"
+    ],
     "require-dev": {
         "illuminate/collections": "^13.0",
         "pestphp/pest": "^5.3"

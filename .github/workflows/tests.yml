@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'draft-*']
   pull_request:
 
 concurrency:
@@ -14,8 +14,9 @@ permissions:
 
 env:
   # The standard this validator's version implements. composer.json installs it from ../checkablelaw/vcrs.
-  VCRS_REF: bbb33fdd4c5b5aefa4885b8b58ceb28c789b1eba
-  COMPOSER_ROOT_VERSION: dev-main
+  VCRS_REF: 74e22f4a4fe48de4d4746a0a08c37ebce5c1809b
+  # Both packages carry the draft's branch name on every run, main's too: the standard refuses a validator on dev-main.
+  COMPOSER_ROOT_VERSION: dev-draft-0.2.0-beta.2
 
 jobs:
   tests:
@@ -30,7 +31,7 @@ jobs:
       - name: Clone the standard beside this repository
         run: |
           git clone --quiet https://github.com/checkablelaw/vcrs ../checkablelaw/vcrs
-          git -C ../checkablelaw/vcrs checkout --quiet -B main "$VCRS_REF"
+          git -C ../checkablelaw/vcrs checkout --quiet -B "${COMPOSER_ROOT_VERSION#dev-}" "$VCRS_REF"
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}

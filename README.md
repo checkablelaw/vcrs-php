@@ -2,7 +2,7 @@
 
 # VCRS for PHP
 
-The reference PHP validator of the [Verified Claimant Register Standard](https://github.com/checkablelaw/vcrs).
+The reference PHP validator of the [Verified Claimant Register Standard](https://checkablelaw.org/standards/vcrs).
 
 It grades the records of a claimant register, measures coverage and computes the snapshot root and the manifest, from the command line or from your own code. It is a pre-release and implements the VCRS 0.2.0-beta.2 draft.
 
@@ -11,10 +11,10 @@ It grades the records of a claimant register, measures coverage and computes the
 You need PHP 8.4 or later with mbstring. Name the standard as well, because Composer installs a development version of a dependency only when you ask for it:
 
 ```sh
-composer require checkablelaw/vcrs-php:dev-main checkablelaw/vcrs:dev-main
+composer require checkablelaw/vcrs-php:dev-draft-0.2.0-beta.2 checkablelaw/vcrs:dev-draft-0.2.0-beta.2
 ```
 
-Neither package has a tagged release under this name, so this installs the current development version. Commit your `composer.lock`, so every install uses the same commit.
+Neither package has a tagged release under this name, so this installs both from their branch for the 0.2.0-beta.2 draft. Use the same branch for both: Composer refuses a mix, and it refuses this standard beside a validator from `dev-main`. Commit your `composer.lock`, so every install uses the same commit.
 
 The validator takes its fingerprints and canonical JSON from [steddle/seal](https://packagist.org/packages/steddle/seal), which Composer installs with it.
 
@@ -35,17 +35,17 @@ The auditor's check, regeneration before each hearing and the representative's c
 
 The first line covers what a program can read from the export. It doesn't show that the register meets a level.
 
-[The documentation](https://checkablelaw.org/docs) has a guide to VCRS for PHP, which covers the exit codes and checking from your own code. The PHP namespace is `Steddle\Vcrs`.
+[VCRS for PHP](https://checkablelaw.org/docs/vcrs-php) covers the exit codes and checking from your own code. The PHP namespace is `Steddle\Vcrs`.
 
 [Checkable CLI](https://github.com/checkablelaw/cli) checks the same export and was written apart. [Its comparison](https://github.com/checkablelaw/cli/blob/main/docs/comparison.md) lists the known differences. If you find another, open an issue, unless a check passes where it should fail: [report that privately](#security).
 
 ## Test
 
-The suite needs PHP 8.4 or later, Composer, Python 3 and `rsync`. It reads the standard from a folder beside this one:
+The suite needs PHP 8.4 or later, Composer, Python 3 and `rsync`. It reads the standard from a folder beside this one, on the branch of the same name:
 
 ```sh
-git clone https://github.com/checkablelaw/vcrs checkablelaw/vcrs
-git clone https://github.com/checkablelaw/vcrs-php
+git clone -b draft-0.2.0-beta.2 https://github.com/checkablelaw/vcrs checkablelaw/vcrs
+git clone -b draft-0.2.0-beta.2 https://github.com/checkablelaw/vcrs-php
 cd vcrs-php
 composer install
 vendor/bin/pest
